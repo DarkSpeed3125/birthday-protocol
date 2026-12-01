@@ -1,0 +1,648 @@
+
+.puzzle {
+  position: relative;
+  width: 100%;
+  color: #e5f5fc;
+}
+
+.heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: #58d9ed;
+  font-size: 9px;
+  font-weight: bold;
+  letter-spacing: 1.6px;
+}
+
+.heading h2 {
+  margin: 0;
+  font-size: clamp(22px, 3vw, 30px);
+  letter-spacing: 2px;
+}
+
+.introduction {
+  max-width: 620px;
+  margin: 10px 0 0;
+  color: #91aebe;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.challengeTag {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 13px;
+  border: 1px solid rgba(88, 217, 237, 0.25);
+  color: #a9e9d0;
+  font-size: 9px;
+  letter-spacing: 1.2px;
+  white-space: nowrap;
+}
+
+.liveDot {
+  width: 7px;
+  height: 7px;
+  display: inline-block;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #6de0a8;
+  box-shadow: 0 0 10px #6de0a8;
+}
+
+/* Riddle panel */
+
+.riddlePanel {
+  position: relative;
+  margin-bottom: 25px;
+  padding: 21px 24px;
+  border: 1px solid rgba(88, 217, 237, 0.25);
+  border-left: 3px solid #58d9ed;
+  background: rgba(12, 35, 53, 0.75);
+}
+
+.riddleLabel {
+  color: #58d9ed;
+  font-size: 8px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+}
+
+.riddlePanel p {
+  margin: 13px 0 8px;
+  color: #e5f5fc;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.riddlePanel strong {
+  color: #58d9ed;
+  letter-spacing: 1px;
+}
+
+.riddleInstruction {
+  color: #7895a9;
+  font-size: 11px;
+}
+
+/* Fragment board heading */
+
+.boardHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 13px;
+}
+
+.boardHeader .eyebrow {
+  margin-bottom: 5px;
+}
+
+.boardHeader h3 {
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 1.5px;
+}
+
+.selectionCounter {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  color: #7895a9;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.selectionCounter strong {
+  color: #58d9ed;
+  font-size: 23px;
+}
+
+/* Fragment board */
+
+.fragmentBoard {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1000 / 420;
+  min-height: 230px;
+  overflow: hidden;
+  border: 1px solid rgba(88, 217, 237, 0.25);
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(26, 75, 99, 0.23),
+      transparent 70%
+    ),
+    rgba(4, 17, 30, 0.9);
+}
+
+.boardGrid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.55;
+  background-image:
+    linear-gradient(rgba(88, 217, 237, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(88, 217, 237, 0.09) 1px, transparent 1px);
+  background-size: 25px 25px;
+}
+
+.boardCornerLabel,
+.boardCornerLabelRight {
+  position: absolute;
+  top: 12px;
+  z-index: 2;
+  color: #56798f;
+  font-size: 7px;
+  letter-spacing: 1.2px;
+  pointer-events: none;
+}
+
+.boardCornerLabel {
+  left: 13px;
+}
+
+.boardCornerLabelRight {
+  right: 13px;
+}
+
+/* Fragment / bone styling */
+
+.fragment {
+  position: absolute;
+  z-index: 3;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: #c9f4f4;
+  box-shadow:
+    0 0 5px rgba(140, 236, 255, 0.9),
+    0 0 12px rgba(88, 217, 237, 0.55),
+    0 0 20px rgba(88, 217, 237, 0.2);
+  transform-origin: left center;
+  cursor: pointer;
+  transition:
+    background 0.18s ease,
+    box-shadow 0.18s ease,
+    opacity 0.18s ease,
+    filter 0.18s ease;
+}
+
+.fragment span {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.55),
+    rgba(255, 255, 255, 0.12) 55%,
+    transparent
+  );
+  pointer-events: none;
+}
+
+.fragment:hover {
+  z-index: 5;
+  background: #e5fdff;
+  box-shadow:
+    0 0 8px #8cecff,
+    0 0 18px rgba(88, 217, 237, 0.8),
+    0 0 28px rgba(88, 217, 237, 0.35);
+  filter: brightness(1.2);
+}
+
+.fragmentSelected {
+  z-index: 4;
+  background: #f07878;
+  box-shadow:
+    0 0 6px rgba(240, 120, 120, 0.9),
+    0 0 15px rgba(240, 120, 120, 0.4);
+  opacity: 0.4;
+}
+
+.fragmentSelected:hover {
+  background: #ffaaaa;
+  box-shadow: 0 0 14px rgba(240, 120, 120, 0.8);
+}
+
+.fragment:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 5px;
+}
+
+.boardFooter {
+  position: absolute;
+  right: 13px;
+  bottom: 12px;
+  left: 13px;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  color: #56798f;
+  font-size: 7px;
+  letter-spacing: 1.1px;
+  pointer-events: none;
+}
+
+/* Puzzle actions */
+
+.puzzleActions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-top: 17px;
+}
+
+.actionLeft {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.hintButton,
+.resetButton,
+.submitButton {
+  min-height: 39px;
+  padding: 0 15px;
+  font-size: 9px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.hintButton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgba(88, 217, 237, 0.45);
+  color: #8cecff;
+  background: rgba(88, 217, 237, 0.07);
+}
+
+.hintButton span {
+  width: 16px;
+  height: 16px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #58d9ed;
+  border-radius: 50%;
+}
+
+.hintButton:hover {
+  background: rgba(88, 217, 237, 0.16);
+  box-shadow: 0 0 15px rgba(88, 217, 237, 0.12);
+}
+
+.resetButton {
+  border: 1px solid rgba(120, 149, 169, 0.3);
+  color: #91aebe;
+  background: transparent;
+}
+
+.resetButton:hover {
+  border-color: #91aebe;
+  color: #e5f5fc;
+}
+
+.submitButton {
+  border: 1px solid #58d9ed;
+  color: #07111f;
+  background: #58d9ed;
+}
+
+.submitButton:hover:not(:disabled) {
+  background: #b4f5ff;
+  box-shadow: 0 0 18px rgba(88, 217, 237, 0.25);
+}
+
+.submitButton:disabled {
+  border-color: rgba(88, 217, 237, 0.2);
+  color: #607d8f;
+  background: rgba(88, 217, 237, 0.07);
+  cursor: not-allowed;
+}
+
+.submitButton span {
+  margin-left: 9px;
+}
+
+/* Feedback */
+
+.feedback {
+  margin-top: 15px;
+  padding: 12px 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid rgba(240, 120, 120, 0.3);
+  color: #f3aaaa;
+  background: rgba(111, 37, 48, 0.16);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.feedback span {
+  width: 17px;
+  height: 17px;
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid #f07878;
+  border-radius: 50%;
+  font-size: 10px;
+}
+
+/* Successful completion */
+
+.successPanel {
+  min-height: 390px;
+  padding: 45px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(109, 224, 168, 0.3);
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(44, 123, 98, 0.16),
+      transparent 65%
+    ),
+    rgba(8, 28, 34, 0.7);
+  text-align: center;
+  animation: successReveal 0.5s ease both;
+}
+
+.successIcon {
+  width: 58px;
+  height: 58px;
+  margin-bottom: 20px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #6de0a8;
+  border-radius: 50%;
+  color: #6de0a8;
+  font-size: 27px;
+  box-shadow: 0 0 25px rgba(109, 224, 168, 0.15);
+}
+
+.successPanel h3 {
+  margin: 0;
+  font-size: 18px;
+  letter-spacing: 2px;
+}
+
+.successWord {
+  margin: 24px 0;
+  color: #8cecff;
+  font-size: clamp(50px, 10vw, 85px);
+  font-weight: bold;
+  letter-spacing: 14px;
+  text-shadow: 0 0 25px rgba(88, 217, 237, 0.5);
+}
+
+.successDescription {
+  max-width: 430px;
+  color: #91aebe;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.successStatus {
+  margin-top: 17px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid rgba(109, 224, 168, 0.25);
+  color: #a9e9d0;
+  font-size: 9px;
+  letter-spacing: 1.3px;
+}
+
+/* Support operator transmission */
+
+.hintOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  padding: 20px;
+  display: grid;
+  place-items: center;
+  background: rgba(2, 8, 15, 0.86);
+  backdrop-filter: blur(9px);
+  animation: fadeIn 0.25s ease both;
+}
+
+.hintCard {
+  width: min(100%, 510px);
+  border: 1px solid rgba(88, 217, 237, 0.45);
+  background:
+    linear-gradient(
+      145deg,
+      rgba(16, 44, 65, 0.98),
+      rgba(6, 19, 33, 0.98)
+    );
+  box-shadow: 0 0 55px rgba(49, 177, 207, 0.13);
+  animation: dialogueReveal 0.35s ease both;
+}
+
+.hintHeader {
+  padding: 14px 19px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border-bottom: 1px solid rgba(88, 217, 237, 0.2);
+  color: #a9e9d0;
+  font-size: 8px;
+  letter-spacing: 1.3px;
+}
+
+.channel {
+  margin-left: auto;
+  color: #7895a9;
+  font-size: 8px;
+}
+
+.operatorPortrait {
+  width: 65px;
+  height: 65px;
+  margin: 25px auto 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 3px;
+  border: 1px solid rgba(88, 217, 237, 0.35);
+  border-radius: 50%;
+  color: #58d9ed;
+  background: rgba(88, 217, 237, 0.06);
+}
+
+.operatorPortrait > span {
+  font-size: 27px;
+}
+
+.operatorPortrait small {
+  color: #7895a9;
+  font-size: 6px;
+  letter-spacing: 1px;
+}
+
+.hintDialogue {
+  min-height: 155px;
+  padding: 15px 30px 20px;
+  text-align: center;
+}
+
+.hintDialogue .eyebrow {
+  font-size: 8px;
+}
+
+.operatorText {
+  max-width: 420px;
+  margin: 18px auto 0;
+  color: #e3f4f8;
+  font-size: 15px;
+  line-height: 1.7;
+  animation: dialogueReveal 0.25s ease both;
+}
+
+.hintFooter {
+  padding: 15px 19px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid rgba(88, 217, 237, 0.2);
+}
+
+.hintFooter > span {
+  color: #7895a9;
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+
+/* Animations */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes dialogueReveal {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes successReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Responsive */
+
+@media (max-width: 650px) {
+  .heading {
+    flex-direction: column;
+  }
+
+  .challengeTag {
+    align-self: flex-start;
+  }
+
+  .riddlePanel {
+    padding: 17px;
+  }
+
+  .riddlePanel p {
+    font-size: 15px;
+  }
+
+  .fragmentBoard {
+    min-height: 205px;
+  }
+
+  .boardCornerLabel,
+  .boardCornerLabelRight,
+  .boardFooter {
+    font-size: 6px;
+  }
+
+  .puzzleActions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .actionLeft {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hintButton,
+  .resetButton,
+  .submitButton {
+    justify-content: center;
+    min-height: 42px;
+    padding: 0 9px;
+    font-size: 8px;
+  }
+
+  .hintFooter {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .hintFooter .submitButton {
+    width: 100%;
+  }
+
+  .hintDialogue {
+    min-height: 175px;
+    padding: 15px 20px 20px;
+  }
+
+  .operatorText {
+    font-size: 14px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .puzzle *,
+  .puzzle *::before,
+  .puzzle *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
